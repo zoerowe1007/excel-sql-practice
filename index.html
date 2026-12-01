@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel / SQL Short-Answer Practice</title>
+  <meta name="description" content="Practice the Excel / SQL short-answer exam questions one at a time, with instant checking and explanations.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Excel / SQL Practice</h1>
+      <div class="stats" aria-live="polite">
+        <span id="stat-checked">0 of 70 checked</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span id="stat-score">Average so far: –</span>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" id="progressbar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Practice options">
+      <label>Section
+        <select id="filter">
+          <option value="all">All questions (1–70)</option>
+          <option value="Excel">Excel (1–36)</option>
+          <option value="SQL">SQL (37–67)</option>
+          <option value="Excel and SQL">Excel and SQL (68–70)</option>
+          <option value="missed">Only ones I haven't got right</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="shuffle"> Shuffle order</label>
+      <label>Jump to
+        <select id="jump" aria-label="Jump to question"></select>
+      </label>
+      <button type="button" class="link" id="show-summary">Results</button>
+    </section>
+
+    <div id="quiz" class="card" hidden>
+      <div class="qmeta">
+        <span class="badge" id="q-section"></span>
+        <span id="q-number" class="qnum"></span>
+        <span id="q-prior" class="prior"></span>
+      </div>
+      <p id="q-text" class="qtext"></p>
+
+      <label for="answer" class="sr-only">Your answer</label>
+      <textarea id="answer" rows="6" placeholder="Type your answer in your own words…" spellcheck="true"></textarea>
+      <p class="hint">Tip: press Ctrl/Cmd + Enter to check.</p>
+
+      <div class="actions">
+        <button type="button" class="primary" id="check">Check answer</button>
+        <button type="button" id="skip">Show the explanation</button>
+      </div>
+
+      <section id="feedback" class="feedback" tabindex="-1" aria-live="polite" hidden>
+        <div id="verdict" class="verdict"></div>
+        <p id="points-summary" class="points-summary"></p>
+        <ul id="points" class="points"></ul>
+
+        <h2>Explanation</h2>
+        <p id="model" class="model"></p>
+
+        <div class="selfgrade">
+          <span id="selfgrade-label">Automatic grading looks for the key ideas in your wording. Disagree? Set your own score (0–100):</span>
+          <div class="btnrow" role="group" aria-labelledby="selfgrade-label">
+            <button type="button" data-grade="100">100 · fully right</button>
+            <button type="button" data-grade="50">50 · partly right</button>
+            <button type="button" data-grade="0">0 · wrong</button>
+            <label class="own">or <input type="number" id="own-score" min="0" max="100" step="1" inputmode="numeric" aria-label="Your own score from 0 to 100"></label>
+            <button type="button" id="own-set">Set</button>
+            <button type="button" data-grade="auto" class="link">Use automatic score</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="nav">
+        <button type="button" id="prev">← Previous</button>
+        <span id="pos" class="pos"></span>
+        <button type="button" class="primary" id="next">Next question →</button>
+      </nav>
+    </div>
+
+    <div id="summary" class="card" hidden>
+      <h2>Your results</h2>
+      <p id="sum-big" class="big"></p>
+      <p id="sum-detail" class="muted"></p>
+      <div class="btnrow">
+        <button type="button" class="primary" id="practice-missed">Practice the ones I missed</button>
+        <button type="button" id="back-to-quiz">Back to questions</button>
+        <button type="button" id="reset" class="danger">Reset all progress</button>
+      </div>
+      <h3>By section</h3>
+      <table class="table" id="sum-sections"></table>
+      <h3>All questions</h3>
+      <p class="muted">Select a number to go back to that question.</p>
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <p class="footnote">How scoring works: each question is worth 100 points, split evenly across its key ideas. You score 100 only when every needed idea is in your answer; covering some of them earns partial credit (for example 2 of 3 ideas = 67). Grading looks for the key ideas in your wording, so use the model answer to judge your answer too, and set your own score if you disagree.</p>
+  </main>
+
+  <script src="questions-excel.js"></script>
+  <script src="questions-sql.js"></script>
+  <script src="grader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
