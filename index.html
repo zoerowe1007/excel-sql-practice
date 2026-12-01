@@ -23,6 +23,14 @@
   </header>
 
   <main class="wrap">
+    <section id="complete" class="complete" hidden aria-live="polite">
+      <div>
+        <strong id="complete-title"></strong>
+        <span id="complete-detail"></span>
+      </div>
+      <button type="button" class="primary" id="complete-results">See full results</button>
+    </section>
+
     <section class="controls" aria-label="Practice options">
       <label>Section
         <select id="filter">
@@ -38,6 +46,12 @@
         <select id="jump" aria-label="Jump to question"></select>
       </label>
       <button type="button" class="link" id="show-summary">Results</button>
+      <button type="button" class="danger" id="clear-all">Clear all</button>
+      <span id="clear-confirm" class="clear-confirm" role="alertdialog" aria-label="Confirm clearing everything" hidden>
+        Clear every answer and score?
+        <button type="button" class="danger" id="clear-yes">Yes, clear all</button>
+        <button type="button" id="clear-no">Cancel</button>
+      </span>
     </section>
 
     <div id="quiz" class="card" hidden>
@@ -92,7 +106,6 @@
       <div class="btnrow">
         <button type="button" class="primary" id="practice-missed">Practice the ones I missed</button>
         <button type="button" id="back-to-quiz">Back to questions</button>
-        <button type="button" id="reset" class="danger">Reset all progress</button>
       </div>
       <h3>By section</h3>
       <table class="table" id="sum-sections"></table>
@@ -103,6 +116,18 @@
 
     <p class="footnote">How scoring works: each question is worth 100 points, split evenly across its key ideas. You score 100 only when every needed idea is in your answer; covering some of them earns partial credit (for example 2 of 3 ideas = 67). Grading looks for the key ideas in your wording, so use the model answer to judge your answer too, and set your own score if you disagree.</p>
   </main>
+
+  <div id="done-dialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+    <div class="dialog">
+      <h2 id="done-title">All 70 questions complete!</h2>
+      <p class="big" id="done-avg"></p>
+      <p class="muted" id="done-note"></p>
+      <div class="btnrow">
+        <button type="button" class="primary" id="done-results">See full results</button>
+        <button type="button" id="done-close">Keep reviewing</button>
+      </div>
+    </div>
+  </div>
 
   <script src="questions-excel.js"></script>
   <script src="questions-sql.js"></script>
