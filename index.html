@@ -10,7 +10,7 @@
 <body>
   <header class="top">
     <div class="wrap top-inner">
-      <h1>Excel / SQL Practice</h1>
+      <h1>Excel / SQL practice</h1>
       <div class="stats" aria-live="polite">
         <span id="stat-checked">0 of 70 checked</span>
         <span class="dot" aria-hidden="true">·</span>
@@ -32,26 +32,31 @@
     </section>
 
     <section class="controls" aria-label="Practice options">
-      <label>Section
-        <select id="filter">
-          <option value="all">All questions (1–70)</option>
-          <option value="Excel">Excel (1–36)</option>
-          <option value="SQL">SQL (37–67)</option>
-          <option value="Excel and SQL">Excel and SQL (68–70)</option>
-          <option value="missed">Only ones I haven't got right</option>
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" id="shuffle"> Shuffle order</label>
-      <label>Jump to
-        <select id="jump" aria-label="Jump to question"></select>
-      </label>
-      <button type="button" class="link" id="show-summary">Results</button>
-      <button type="button" class="danger" id="clear-all">Clear all</button>
-      <span id="clear-confirm" class="clear-confirm" role="alertdialog" aria-label="Confirm clearing everything" hidden>
-        Clear every answer and score?
-        <button type="button" class="danger" id="clear-yes">Yes, clear all</button>
-        <button type="button" id="clear-no">Cancel</button>
-      </span>
+      <div class="filters">
+        <label>Section
+          <select id="filter">
+            <option value="all">All questions (1–70)</option>
+            <option value="Excel">Excel (1–36)</option>
+            <option value="SQL">SQL (37–67)</option>
+            <option value="Excel and SQL">Excel and SQL (68–70)</option>
+            <option value="missed">Only ones I haven't got right</option>
+          </select>
+        </label>
+        <label>Jump to question
+          <select id="jump" aria-label="Jump to question"></select>
+        </label>
+      </div>
+      <div class="tools">
+        <label class="check"><input type="checkbox" id="shuffle"> Shuffle order</label>
+        <span class="spacer"></span>
+        <button type="button" class="link" id="show-summary">Results</button>
+        <button type="button" class="danger" id="clear-all">Clear all</button>
+        <span id="clear-confirm" class="clear-confirm" role="alertdialog" aria-label="Confirm clearing everything" hidden>
+          Clear every answer and score?
+          <button type="button" class="danger" id="clear-yes">Yes, clear all</button>
+          <button type="button" class="quiet" id="clear-no">Cancel</button>
+        </span>
+      </div>
     </section>
 
     <div id="quiz" class="card" hidden>
@@ -68,7 +73,7 @@
 
       <div class="actions">
         <button type="button" class="primary" id="check">Check answer</button>
-        <button type="button" id="skip">Show the explanation</button>
+        <button type="button" class="quiet" id="skip">Show the explanation</button>
       </div>
 
       <section id="feedback" class="feedback" tabindex="-1" aria-live="polite" hidden>
@@ -76,11 +81,11 @@
         <p id="points-summary" class="points-summary"></p>
         <ul id="points" class="points"></ul>
 
-        <h2>Explanation</h2>
+        <h2>Model answer</h2>
         <p id="model" class="model"></p>
 
         <div class="selfgrade">
-          <span id="selfgrade-label">Automatic grading looks for the key ideas in your wording. Disagree? Set your own score (0–100):</span>
+          <span id="selfgrade-label">Disagree with the automatic score? Set your own (0–100):</span>
           <div class="btnrow" role="group" aria-labelledby="selfgrade-label">
             <button type="button" data-grade="100">100 · fully right</button>
             <button type="button" data-grade="50">50 · partly right</button>
@@ -114,7 +119,7 @@
       <div id="grid" class="grid"></div>
     </div>
 
-    <p class="footnote">How scoring works: each question is worth 100 points, split evenly across its key ideas. You score 100 only when every needed idea is in your answer; covering some of them earns partial credit (for example 2 of 3 ideas = 67). Grading looks for the key ideas in your wording, so use the model answer to judge your answer too, and set your own score if you disagree.</p>
+    <details class="how"><summary>How scoring works</summary><p>Each question is worth 100 points, split evenly across its key ideas. You score 100 only when every needed idea is in your answer; covering some of them earns partial credit (for example, 2 of 3 ideas = 67). Grading looks for the key ideas in your wording, so compare your answer with the model answer too, and set your own score if you disagree.</p></details>
   </main>
 
   <div id="done-dialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>

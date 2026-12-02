@@ -3,7 +3,7 @@
 
   var STORE = 'excelSqlPractice.v1';
   var LABEL = { correct: 'Full marks', partial: 'Partial credit', incorrect: 'No credit' };
-  var MARK = { correct: '✓ ', partial: '◐ ', incorrect: '✗ ' };
+  var MARK = { correct: '', partial: '', incorrect: '' };
   var LEGACY = { correct: 100, partial: 50, incorrect: 0 };
 
   var byN = {};
@@ -83,7 +83,7 @@
       var o = document.createElement('option');
       o.value = String(q.n);
       var e = effective(data.results[q.n]);
-      o.textContent = (e ? e.points + ' · ' : '') + q.n + '. ' + truncate(q.q, 55);
+      o.textContent = q.n + '. ' + truncate(q.q, 48) + (e ? '  (' + e.points + ')' : '');
       sel.appendChild(o);
     });
   }
@@ -241,6 +241,7 @@
     saveState();
 
     $('q-section').textContent = q.section;
+  $('q-section').setAttribute('data-section', q.section);
     $('q-number').textContent = 'Question ' + q.n;
     $('q-text').textContent = q.q;
     $('jump').value = String(q.n);
@@ -520,7 +521,7 @@
       $('own-score').focus();
       return;
     }
-    $('selfgrade-label').textContent = 'Automatic grading looks for the key ideas in your wording. Disagree? Set your own score (0–100):';
+    $('selfgrade-label').textContent = 'Disagree with the automatic score? Set your own (0–100):';
     selfGrade(String(Math.round(n)));
   });
   $('filter').addEventListener('change', function () {
